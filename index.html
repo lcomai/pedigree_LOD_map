@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOD pedigree simulator · BIS101</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">BIS101 · linkage</p><h1>LOD pedigree simulator</h1><p>Follow dominant disease and marker alleles through three generations, then compare linkage with independent assortment.</p></div><span class="badge">Offline teaching tool</span></header>
+<div class="layout">
+<aside class="panel controls">
+<h2>1 · Set up a scenario</h2>
+<div class="modebar" role="group" aria-label="Setup type"><button id="auto-setup" class="active" aria-pressed="true">Automatic</button><button id="manual-setup" aria-pressed="false">Manual</button></div>
+<label class="field">Number of markers <select id="marker-count"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<div id="manual-fields" hidden><label class="field">Disease locus (0–85) <input id="disease-position" type="number" min="0" max="85" step="0.5" value="28"></label><div id="marker-positions"></div><p class="hint">Every marker must lie to the right of the disease locus. Positions are arbitrary physical units on a 0–100 chromosome.</p></div>
+<label class="field">Generation II children <select id="g2-count"><option selected>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+<label class="field">Children per affected branch <select id="g3-count"><option selected>4</option><option>6</option><option>8</option><option>10</option></select></label>
+<button id="generate" class="primary full">Generate new pedigree</button>
+<p id="setup-message" class="hint" role="status"></p>
+<div class="rule"></div>
+<h2>2 · Work the pedigree</h2>
+<div class="modebar" role="group" aria-label="Teaching mode"><button id="demo-mode" class="active" aria-pressed="true">Demonstration</button><button id="problem-mode" aria-pressed="false">Student problem</button></div>
+<label class="field">Proposed θ <div class="theta"><input id="theta-range" type="range" min="0" max="0.5" step="0.01" value="0.10"><input id="theta-number" type="number" min="0" max="0.5" step="0.01" value="0.10"></div></label>
+<p class="hint">θ is the probability of a recombinant transmission between the disease locus and the selected marker. The analysis treats the crossover pattern as unknown.</p>
+</aside>
+<div class="content">
+<section class="panel scenario" id="scenario-panel"><div class="section-heading"><div><h2>Chromosome and crossover model</h2><p id="scenario-note" class="muted"></p></div><span id="scenario-visibility" class="tag"></span></div><div id="model-content"><svg id="chromosome" viewBox="0 0 900 130" role="img" aria-label="Physical chromosome and locus positions"></svg><svg id="rate-chart" viewBox="0 0 900 175" role="img" aria-label="Crossover rate along chromosome"></svg><p class="hint">CEN occupies 47.5–52.5; periCEN occupies 42.5–47.5 and 52.5–57.5. The plotted rate governs simulated crossover switches. It is zero in CEN, very low in periCEN, and increases toward each arm tip.</p></div></section>
+<section class="panel pedigree-panel"><div class="section-heading"><div><h2>Three-generation pedigree</h2><p class="muted">Filled symbol = affected. Affected parents carry D/d; unaffected parents carry d/d. Allele pairs below each person show the selected marker.</p></div><span id="gamete-total" class="tag"></span></div><div class="marker-tabs" id="marker-tabs" role="group" aria-label="Select marker"></div><div class="pedigree-layout" role="group" aria-label="Pedigree layout"><span>Pedigree layout</span><button id="full-layout" class="active" aria-pressed="true">Full connection</button><button id="stacked-layout" aria-pressed="false">Stacked branches</button></div><div class="pedigree-scroll"><svg id="pedigree" viewBox="0 0 1300 650" role="img" aria-label="Three-generation pedigree"></svg></div><p class="hint" id="pedigree-note"></p></section>
+<section class="panel analysis"><div class="section-heading"><div><h2>3 · Analyze transmissions</h2><p class="muted" id="analysis-prompt"></p></div></div><div id="demo-analysis"></div><div id="problem-analysis" hidden></div></section>
+<section class="panel curves" id="curve-panel"><div class="section-heading"><div><h2>4 · LOD curves and inferred order</h2><p class="muted">Two-point estimates are measured from the disease locus. All markers were placed to its right.</p></div></div><div id="curve-content"></div></section>
+</div></div>
+<footer>Teaching assumptions: complete penetrance, no phenocopies, distinct marker alleles in spouses, and independent meioses. Crossover intensity is illustrative rather than a calibrated chromosome map. A two-point LOD score does not establish marker side or physical distance.</footer>
+</main><script src="app.js"></script></body></html>
